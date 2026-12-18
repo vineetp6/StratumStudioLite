@@ -209,6 +209,7 @@ export class Renderer {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private drawNode(ctx: any, n: Node): void {
+    if (n.visible === false) return;
     ctx.save();
     ctx.translate(n.x, n.y);
     if (n.rotation) {
@@ -236,9 +237,10 @@ export class Renderer {
           ctx.moveTo(a[0].x, a[0].y);
           const seg = (p: (typeof a)[number], q: (typeof a)[number]) => {
             if (p.hOut || q.hIn) {
-              const o = p.hOut ?? { x: 0, y: 0 };
-              const i = q.hIn ?? { x: 0, y: 0 };
-              ctx.bezierCurveTo(p.x + o.x, p.y + o.y, q.x + i.x, q.y + i.y, q.x, q.y);
+              // Handles are absolute points (same convention as pathToSvgD and the Pen_Tool).
+              const o = p.hOut ?? p;
+              const i = q.hIn ?? q;
+              ctx.bezierCurveTo(o.x, o.y, i.x, i.y, q.x, q.y);
             } else ctx.lineTo(q.x, q.y);
           };
           for (let i = 1; i < a.length; i++) seg(a[i - 1], a[i]);

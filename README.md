@@ -4,10 +4,19 @@ An offline-first UI/UX design, responsive prototyping, and design-token workbenc
 
 ## Current status
 
-The core logic, adapters and UI components are implemented and tested (viewport, document model, history, serializer, layout solvers, tokens, components, code generation, preview, accessibility, storage, file dialogs, release scripts).
+The editor is wired and runs on launch. It opens with a sample "Login" frame (Auto-Layout, title, two input-like fields, a button) and starter tokens (colors and spacing, Light and Dark modes).
 
-**The pieces are not yet wired into a full editor.** `src/main.tsx` is still a placeholder page, so running the app today shows that page rather than the canvas editor. What you can run today is the test suite, the dev server, and the packaging pipeline. Mounting the editor shell is the next piece of work.
+- **Canvas:** pan with middle-mouse or Space+drag, wheel zoom at the pointer, select/rectangle/ellipse/frame/text/pen tools, resize handles, alignment guides, Spacing overlay for selected Auto-Layout frames, optional Tab order overlay, Scratchpad toggle.
+- **Toolbar and shortcuts:** New/Open/Save (Ctrl+N/O/S), Undo/Redo (Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z), Delete, Duplicate (Ctrl+D), Group/Ungroup (Ctrl+G, Ctrl+Shift+G), tool keys V R O F T P, zoom reset and fit.
+- **Panels:** Layers on the left. On the right: Properties (geometry, fill, text, Auto-Layout, accessibility with contrast check, token bindings, preview state), Tokens, Components, Code, Preview (width presets, frame picker, state variables).
+- **Autosave:** every 10 seconds while there are unsaved changes, with a recovery prompt on the next launch.
 
+Known limitations:
+
+- Grid frames can be edited and appear in Preview and code output, but the canvas does not reflow them yet. Flex Auto-Layout does reflow.
+- Tokens are not part of the project file format. They are kept in local storage between launches and can be exported or imported as DTCG files.
+- Save cannot tell a cancelled dialog from a completed save, so cancelling still clears the autosave.
+- The Preview's state-variable script is inline, so the Tauri CSP allows `script-src 'unsafe-inline'`. This was not verified in a packaged Tauri build (no Rust toolchain here); the web build was checked in Edge.
 ## Requirements
 
 | Goal | You need |

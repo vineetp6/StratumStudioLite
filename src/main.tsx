@@ -1,8 +1,5 @@
-﻿import { render } from 'preact';
+import { render } from 'preact';
 import './index.css';
-
-function App() {
-  return <div class="p-4 text-sm">Stratum Studio Lite</div>;
-}
+import { App } from './ui/App';
 
 render(<App />, document.getElementById('app')!);

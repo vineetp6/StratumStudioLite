@@ -261,6 +261,11 @@ Implementation is in TypeScript (Preact, Vite, Tailwind, Vitest, fast-check) wit
 - [x] 19. Final checkpoint
   - Ensure all tests pass, ask the user if questions arise.
 
+- [x] 20. Build the editor app shell
+  - Replace the placeholder in `src/main.tsx` with a working editor: toolbar (select, rectangle, ellipse, frame, text, pen, scratchpad toggle, undo, redo, open, save, new), a canvas view driven by the Renderer and tools, and side panels (layers list, properties with Auto-Layout inspector and token bindings, Token_Panel, Components panel, Dev_Inspector, ARIA and contrast checks, Tab_Order_Overlay toggle, Preview pane with state variables)
+  - Wire History, autosave and recovery, file open and save through the environment adapter factory, and keyboard shortcuts
+  - _Requirements: 1.1, 1.2, 2.1, 2.2, 2.6, 3.1, 4.1, 5.2, 5.3, 6.1, 6.3, 7.1, 7.2, 14.1, 20.1, 20.5_
+
 ## Task Dependency Graph
 
 ```json
@@ -275,7 +280,8 @@ Implementation is in TypeScript (Preact, Vite, Tailwind, Vitest, fast-check) wit
   { "id": 6, "tasks": ["13.2", "13.3", "15.1", "18.2", "18.3"] },
   { "id": 7, "tasks": ["13.4", "13.5"] },
   { "id": 8, "tasks": ["16"] },
-  { "id": 9, "tasks": ["19"] }
+  { "id": 9, "tasks": ["19"] },
+  { "id": 10, "tasks": ["20"] }
 ]
 }
 ```
