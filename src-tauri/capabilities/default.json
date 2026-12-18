@@ -1,0 +1,36 @@
+{
+  "identifier": "default",
+  "description": "Dialog access plus fs access limited to user-selected paths and the data folder beside the executable.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "dialog:allow-message",
+    "fs:allow-read-text-file",
+    "fs:allow-write-text-file",
+    "fs:allow-read-file",
+    "fs:allow-write-file",
+    "fs:allow-exists",
+    "fs:allow-mkdir",
+    "fs:allow-remove",
+    "fs:allow-read-dir",
+    "sql:allow-load",
+    "sql:allow-execute",
+    "sql:allow-select",
+    "sql:allow-close",
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        { "path": "$EXE/data" },
+        { "path": "$EXE/data/**" },
+        { "path": "$EXE/portable.flag" },
+        { "path": "$EXE/uninstall.exe" },
+        { "path": "$RESOURCE/data" },
+        { "path": "$RESOURCE/data/**" },
+        { "path": "$RESOURCE/portable.flag" },
+        { "path": "$RESOURCE/uninstall.exe" }
+      ]
+    }
+  ]
+}

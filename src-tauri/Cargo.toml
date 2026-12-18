@@ -1,0 +1,29 @@
+[package]
+name = "stratum-studio-lite"
+version = "0.1.0"
+description = "Stratum Studio Lite - offline UI/UX design and token workbench"
+edition = "2021"
+
+[[bin]]
+name = "StratumStudioLite"
+path = "src/main.rs"
+
+[lib]
+name = "stratum_studio_lite_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

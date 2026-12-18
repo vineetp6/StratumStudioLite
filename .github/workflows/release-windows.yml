@@ -1,0 +1,57 @@
+name: Release (Windows)
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build (Tauri NSIS)
+        run: npx tauri build
+
+      # scripts/package-portable.ps1 creates out/StratumStudioLite-Setup.exe
+      # (copied from the NSIS bundle) and out/StratumStudioLite-Portable.zip.
+      - name: Assemble portable archive (task 18.2)
+        shell: pwsh
+        run: ./scripts/package-portable.ps1
+
+      # scripts/check-installer-size.ps1 exits non-zero with a size
+      # report if out/StratumStudioLite-Setup.exe is >= 15 MB.
+      - name: Installer size gate (task 18.3)
+        shell: pwsh
+        run: ./scripts/check-installer-size.ps1
+
+      # Default step semantics: runs only if every prior step succeeded.
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: StratumStudioLite-windows
+          path: |
+            out/StratumStudioLite-Setup.exe
+            out/StratumStudioLite-Portable.zip
+          if-no-files-found: error
