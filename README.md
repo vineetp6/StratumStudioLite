@@ -12,7 +12,7 @@ The core logic, adapters and UI components are implemented and tested (viewport,
 
 | Goal | You need |
 | --- | --- |
-| Run tests and the web dev server | Windows 10/11, [Node.js](https://nodejs.org/) 20 or newer |
+| Run tests and the web dev server | Windows 10/11, [Node.js](https://nodejs.org/) 22.12 or newer (24 LTS recommended) |
 | Run the app in a Tauri window | Above, plus [Rust](https://rustup.rs/) (stable, MSVC toolchain) and Microsoft C++ Build Tools ("Desktop development with C++") |
 | Run the installed app | Windows 10/11 with the [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (preinstalled on current Windows 11 and most updated Windows 10) |
 

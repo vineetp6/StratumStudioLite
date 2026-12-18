@@ -38,9 +38,9 @@ const malformed = fc.oneof(
 );
 
 const previousTracks = fc.array(
-  fc.oneof<fc.Arbitrary<Track>>(
-    num.map((v) => ({ kind: 'px' as const, v })),
-    posNum.map((v) => ({ kind: 'fr' as const, v })),
+  fc.oneof(
+    num.map((v): Track => ({ kind: 'px', v })),
+    posNum.map((v): Track => ({ kind: 'fr', v })),
   ),
   { maxLength: 5 },
 );
